@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento PIX</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box {
+  width:360px;
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  text-align:center;
+}
+button {
+  margin-top:15px;
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>Escaneie ou copie o código PIX</h3>
+  <canvas id="qrcode"></canvas>
+  <button onclick="copiar()">Copiar chave PIX</button>
+</div>
+
+<script>
+function gerarPayload(valor){
+  return `00020126580014BR.GOV.BCB.PIX01117599119282352040000530398654${valor}5802BR5919Valter Silva Santos6010ITABERABA62070503***6304`;
+}
+
+let valor = localStorage.getItem("valorPix") || "13.00";
+valor = parseFloat(valor).toFixed(2);
+
+let payload = gerarPayload(valor);
+
+QRCode.toCanvas(document.getElementById('qrcode'), payload);
+
+function copiar(){
+  navigator.clipboard.writeText("75991192823");
+  alert("Chave copiada com sucesso!");
+}
+</script>
+
+</body>
+</html>

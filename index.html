@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagar no PIX</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  width: 360px;
+  height: 640px;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+h2 {
+  text-align: center;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.primary {
+  background: #3b82f6;
+  color: white;
+}
+.secondary {
+  background: #6b7280;
+  color: white;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Pagar no PIX</h2>
+  <input id="valor" placeholder="Valor (ex: 13,00)">
+  <button class="primary" onclick="gerarPix()">Gerar código PIX</button>
+  <button class="secondary" onclick="fechar()">Fechar</button>
+</div>
+
+<script>
+function gerarPix() {
+  let valor = document.getElementById('valor').value.replace(',', '.');
+  if(!valor) {
+    alert("Digite um valor");
+    return;
+  }
+  localStorage.setItem("valorPix", valor);
+  window.location.href = "pagamento.html";
+}
+
+function fechar() {
+  window.close();
+}
+</script>
+</body>
+</html>
